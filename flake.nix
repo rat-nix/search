@@ -15,7 +15,6 @@
 
   outputs =
     {
-      self,
       nixpkgs,
       search,
       srsran,
@@ -23,7 +22,7 @@
       #free5gc,
       ueransim,
       ...
-    }@inputs:
+    }:
     let
       inherit (nixpkgs) lib;
       defaultSystems = [

@@ -9,7 +9,7 @@
     };
     srsran.url = "github:rat-nix/srsran.nix";
     open5gs.url = "github:rat-nix/open5gs.nix";
-    #free5gc.url = "github:rat-nix/free5gc.nix";
+    free5gc.url = "github:rat-nix/free5gc.nix";
     ueransim.url = "github:rat-nix/ueransim.nix";
   };
 
@@ -19,7 +19,7 @@
       search,
       srsran,
       open5gs,
-      #free5gc,
+      free5gc,
       ueransim,
       ...
     }:
@@ -68,18 +68,18 @@
                 name = "Open5GS.nix";
                 urlPrefix = "https://github.com/rat-nix/open5gs.nix/blob/main/";
               }
-              #{
-              #  modules = [
-              #    free5gc.nixosModules.default
-              #    {
-              #      _module.args = {
-              #        inherit pkgs;
-              #      };
-              #    }
-              #  ];
-              #  name = "free5GC.nix";
-              #  urlPrefix = "https://github.com/rat-nix/free5gc.nix/blob/main/";
-              #}
+              {
+                modules = [
+                  free5gc.nixosModules.default
+                  {
+                    _module.args = {
+                      inherit pkgs;
+                    };
+                  }
+                ];
+                name = "free5GC.nix";
+                urlPrefix = "https://github.com/rat-nix/free5gc.nix/blob/main/";
+              }
               {
                 modules = [
                   ueransim.nixosModules.default
